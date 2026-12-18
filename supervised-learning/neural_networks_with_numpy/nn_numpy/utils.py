@@ -33,6 +33,32 @@ def train_test_split(X: np.ndarray,
     
     return X_train, Y_train, X_test, Y_test
 
+class Normalizer:
+    def __init__(self, mean: np.ndarray | None = None, std: np.ndarray | None = None):
+        self.mean = mean
+        self.std = std
+        
+    def fit(self, data: np.ndarray) -> "Normalizer":
+        """
+        Computes mean and standard deviation of features along axis = 0 and saves them in the corresponding attributes.
+        :param self: the Normalizer.
+        :param data: batch (of size N) of features of dimension d, shape: (N,d).
+        :returns self.
+        """
+        self.mean = np.mean(data, axis=0, keepdims = True)
+        self.std = np.sqrt(np.mean((data - self.mean) ** 2, axis =0, keepdims = True))+1e-12
+        return self
+        
+    def transform(self, data: np.ndarray) -> np.ndarray:
+        if self.mean is None or self.std is None:
+            raise RuntimeError("Normalizer must be fitted via fit() before calling transform().")
+        return (1/self.std)*(data - self.mean)
+
+    def inverse_transform(self, norm_data: np.ndarray) -> np.ndarray:
+        if self.mean is None or self.std is None:
+            raise RuntimeError("Normalizer must be fitted via fit() before calling inverse_transform().")
+        return self.std*norm_data + self.mean
+
 
 def one_hot_encoding(num_classes: int, Y: np.ndarray) -> np.ndarray:
     """

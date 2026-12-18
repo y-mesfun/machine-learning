@@ -29,3 +29,12 @@ def mse_loss(Y_true: np.ndarray, Y_pred: np.ndarray) -> np.float64:
 def grad_mse_loss(Y_true: np.ndarray, Y_pred: np.ndarray) -> np.ndarray:
     """Gradient of mean squared error, shape: (N,m)."""
     return (1/len(Y_true))*(Y_pred-Y_true)
+
+
+def mae_loss(Y_true: np.ndarray, Y_pred: np.ndarray) -> np.float64:
+    """Mean absolute error (MAE)."""
+    return np.mean(np.abs(Y_true-Y_pred))
+
+def grad_mae_loss(Y_true: np.ndarray, Y_pred: np.ndarray) -> np.ndarray:
+    """Gradient of mean absolute error, shape: (N,m)."""
+    return (1/len(Y_true))*np.sign(Y_pred-Y_true)
