@@ -170,15 +170,19 @@ class NeuralNetwork:
               lr: float = 0.1,
               batch_size: int | None = None, 
               optimizer: Optimizer | None = None,
-              log_every: int = 100) -> tuple[list[int], list[np.float64]]:
+              log_every: int = 100, seed: int | None = None) -> tuple[list[int], list[np.float64]]:
         """
         :param X: (N,d) feature matrix.
         :param Y: (N,1) target vector.
         :param epochs: number of iterations of the parameter model optimization.
-        :param optimizer: the chosen optimizer for model optimization
+        :param optimizer: the chosen optimizer for model optimization.
+        :param log_every: number of epochs between log entries.
+        :param seed: random seed for reproducibility.
         :return: list of epochs and losses after every log_every epoch.
         """
         self.validate_input(X)
+
+        rng = np.random.default_rng(seed)
         
         if optimizer is None:
             optimizer = SGD(lr)
@@ -190,7 +194,7 @@ class NeuralNetwork:
         epochs_log = []
         losses_log = []
         for epoch in range(epochs): 
-            shuffled_indices = np.random.permutation(n_samples)
+            shuffled_indices = rng.permutation(n_samples)
             X_shuffled = X[shuffled_indices]
             Y_shuffled = Y[shuffled_indices]
             for batch_start in range(0, n_samples, eff_batch_size):
@@ -240,9 +244,10 @@ class NeuralNetwork:
 
 
 
-def generate_params(layer_dims: list[int]) -> tuple[list[np.ndarray], list[np.ndarray]]:
+def generate_params(layer_dims: list[int], seed: int | None = None) -> tuple[list[np.ndarray], list[np.ndarray]]:
     """
     :param layer_dims: the list of layer dimensions, including input and output dimensions.
+    :param seed: random seed for reproducibility.
     :return: a tuple (weights, biases), where weights and biases are lists of weight matrices and bias vectors, respectively.
     These are sampled from a uniform distribution using He-Initialization.
     """
@@ -253,12 +258,13 @@ def generate_params(layer_dims: list[int]) -> tuple[list[np.ndarray], list[np.nd
     n = len(layer_dims)
     weights = []
     biases = []
+    rng = np.random.default_rng(seed)
     for j in range(0, n-1):
         in_features = layer_dims[j]
         out_features = layer_dims[j+1]
         bandwidth = np.sqrt(2.0 / in_features)
-        weight = np.random.uniform(-bandwidth, bandwidth, size = (out_features, in_features))
-        bias = np.random.uniform(-bandwidth, bandwidth, size = out_features)
+        weight = rng.uniform(-bandwidth, bandwidth, size = (out_features, in_features))
+        bias = rng.uniform(-bandwidth, bandwidth, size = out_features)
         weights.append(weight)
         biases.append(bias)
     

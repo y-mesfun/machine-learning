@@ -1,0 +1,15 @@
+# Virtual environments
+.venv/
+
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# OS metadata
+desktop.ini
+Thumbs.db
+.DS_Store

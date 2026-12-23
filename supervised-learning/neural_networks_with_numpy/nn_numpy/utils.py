@@ -4,14 +4,16 @@ def train_test_split(X: np.ndarray,
                      Y: np.ndarray,
                      split_factor: 
                      float = 0.75, 
-                     shuffle = True) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+                     shuffle = True,
+                     seed: int | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """
     :param X: features, shape: (N,d) 
     :param Y: targets, shape: (N,m)
     :param split_factor: a real number in (0,1) (default value is 0.75). Sample size N is split in N_train, N_test,
      where N_train = split_factor*N and N_test = N-N_train.
     :param shuffle: shuffles the data (X,Y) if set shuffle = True.
-    :returns: training and test set X_train, Y_train, X_test, Y_train according to the splitting defined by
+    :param seed: random seed for reproducibility.
+    :returns: training and test set X_train, Y_train, X_test, Y_test according to the splitting defined by
     splitting factor.
     """
     if len(X) != len(Y):
@@ -20,8 +22,9 @@ def train_test_split(X: np.ndarray,
         raise ValueError("Split factor must be in (0,1).")
     N = len(X)
     n = int(split_factor*N)
-    if shuffle == True:
-        shuffled_indices = np.random.permutation(N)
+    if shuffle:
+        rng = np.random.default_rng(seed)
+        shuffled_indices = rng.permutation(N)
         X_shuffled = X[shuffled_indices]
         Y_shuffled = Y[shuffled_indices]
     else: 

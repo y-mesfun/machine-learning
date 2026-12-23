@@ -1,5 +1,4 @@
 import numpy as np
-from collections.abc import Callable
 
 def nearest_cluster_idx(X: np.ndarray, cluster_means: np.ndarray) -> np.ndarray:
     """
@@ -18,23 +17,23 @@ def k_means(X: np.ndarray,
             k: int, 
             eps: float = 1e-2, 
             max_iter: int = 100,
-            random_state: int =42) -> tuple[list[np.ndarray], np.ndarray]:
+            seed: int | None = None) -> tuple[list[np.ndarray], np.ndarray]:
     """
     :param X: collection of N points x_0,..., x_{N-1} of dimension d, shape: (N,d).
     :param k: number of clusters.
     :param eps: the algorithm stops if if the mean distance between current and previous centroids is less or eqal to eps.
     :param max_iter: the algorithm does at most max_iter iterations.
-    :param random_state: determines the random seed.
+    :param seed: determines the random seed.
     :returns: a tuple (indices, centroids); X[indices[j]] are the points in the jth cluster and centroids[j] is 
     : the centroid of the jth cluster.
     """
-    np.random.seed(random_state)
+    rng = np.random.default_rng(seed)
     if len(X) < k:
         raise ValueError("Sample size must be larger or equal to the number of clusters.")
 
     # initialization
     N = len(X)
-    shuffled_indices = np.random.permutation(N)
+    shuffled_indices = rng.permutation(N)
     centroids = X[shuffled_indices[:k]]
     n_iter = 0
     diff = 1+eps
@@ -67,7 +66,7 @@ def loss_fn(X, lst_of_indices, centroids) -> float:
     C_2 = centroids.T[None, :,:]
     sq_distances =np.sum((C_1-C_2)**2, axis = 1)
     pos_sq = sq_distances > 0
-    if pos_sq.size == 0:
+    if not np.any(pos_sq):
         return np.inf
         
     loss_centroids = 1.0/np.min(sq_distances[pos_sq])
