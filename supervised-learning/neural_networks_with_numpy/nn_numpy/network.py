@@ -2,8 +2,7 @@ from collections.abc import Sequence, Callable
 import numpy as np
 from .optimizers import Optimizer, SGD, SGDM
 from .activations import sigmoid, grad_sigmoid, softmax, grad_softmax
-
-
+from .utils import print_acc
 class NeuralNetwork:
 
     def __init__(
@@ -225,6 +224,11 @@ class NeuralNetwork:
         Y_pred = self.forward(X)
         loss = self.loss_fn(Y,Y_pred)
         print(f"Loss: {loss:.4f}")
+        
+        if self.task == 'binary classification':
+            labels_pred = np.zeros_like(Y)
+            labels_pred[Y_pred[:,0] > 0.5] = 1
+            print_acc(Y, labels_pred)      		
         return loss
 
     def copy(self) -> "NeuralNetwork":
