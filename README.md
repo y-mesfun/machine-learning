@@ -42,7 +42,7 @@ including a modular neural network library, K-Means and Gaussian mixture models 
 ### 2. K-Means algorithm for Clustering and Image Segmentation (`k_means`)
 * **Mathematical Core:** Vectorized implementation of the K-Means algorithm (see `k_means.py`).
 * **Applications:**
-  * **1. Clustering:** Given a partition $C=C_1,\dots, C_k$ with centroids $c_1,\dots, c_k$, model selection uses a custom separation-compactness objective:
+  * **1. Clustering:** Given a partition $C=\lbrace C_1,\dots, C_k \rbrace$ with centroids $c_1,\dots, c_k$, model selection uses a custom separation-compactness objective:
 
     $$\mathcal{L}(X,C) := \min_{1\leq i < j \leq k} \|c_i - c_j\|^2 + \sum_{j=1}^k \frac{1}{|C_j|}\sum_{x\in C_j}\|x-c_j\|^2$$
 
@@ -50,7 +50,7 @@ including a modular neural network library, K-Means and Gaussian mixture models 
 
     <img src="./unsupervised-learning/k_means/outputs/k_means_blobs.png" width="100%" />
 
-  * **2. Image Segmentation:** (`astronaut` dataset from `scikit-image`) Pixels in $\{0,\dots, 255\}^3$ are clustered for increasing values of $k$ using the $k$-means algorithm:
+  * **2. Image Segmentation:** (`astronaut` dataset from `scikit-image`) Pixels in $\lbrace 0,\dots, 255\rbrace^3$ are clustered for increasing values of $k$ using the $k$-means algorithm:
 
     <img src="./unsupervised-learning/k_means/outputs/img_segment_astronaut.png" width="100%" />
 
